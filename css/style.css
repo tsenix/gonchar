@@ -767,8 +767,8 @@ html {
 .active .product__contacts {
   opacity: 1;
   visibility: visible;
-  -webkit-transform: scale(1);
-  transform: scale(1)
+  -webkit-transform: translateX(-50%) scale(1);
+  transform: translateX(-50%) scale(1)
 }
 .product__phone {
   display: flex;
@@ -1029,6 +1029,10 @@ html {
   }
   .product__button:hover {
     background-color: #000
+  }
+  .active .product__contacts {
+    -webkit-transform: translateX(0) scale(1);
+    transform: translateX(0) scale(1)
   }
   .product__contacts {
     left: 0;
