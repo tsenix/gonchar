@@ -751,7 +751,7 @@ html {
   transform: translateX(-50%);
   width: 100%;
   max-width: 350px;
-  padding: 25px 50px;
+  padding: 25px 20px;
   display: flex;
   flex-direction: column;
   gap: 35px;
@@ -782,6 +782,7 @@ html {
 .product__phone span {
   font-size: 19px;
   line-height: 125%;
+  white-space: nowrap;
   transition: color .5s ease
 }
 .product__socials {
@@ -1038,7 +1039,8 @@ html {
     left: 0;
     -webkit-transform: translateX(0);
     transform: translateX(0);
-    width: 260px;
+    width: auto;
+    max-width: none;
     padding: 25px
   }
   .product__phone:hover span {
@@ -1069,6 +1071,24 @@ html {
   .category__item {
     flex: 0 0 calc(25% - 15px);
     width: calc(25% - 15px)
+  }
+}
+@media (min-width:87.49875em) {
+  ._container {
+    padding: 0;
+    margin: 0 auto;
+    max-width: 1360px
+  }
+  .main-section ._container {
+    padding: 35px 60px;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%)
+  }
+}
+@media (min-width:374.99px) {
+  .product__contacts {
+    padding: 25px 50px
   }
 }
 @media (min-width:375px) {
