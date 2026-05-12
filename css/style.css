@@ -687,16 +687,47 @@ html {
   flex-direction: column;
   gap: 35px
 }
-.product__image {
+.product__gallery {
   display: flex;
-  align-items: center;
-  justify-content: center
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 375px;
+  margin: 0 auto
+}
+.product__main-image {
+  position: relative;
+  aspect-ratio: 350/440;
+  overflow: hidden
+}
+.product__main-image img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  -webkit-transform: translate(-50%,-50%);
+  transform: translate(-50%,-50%);
+  -o-object-fit: cover;
+  object-fit: cover
+}
+.product__image {
+  position: relative;
+  aspect-ratio: 4/5;
+  cursor: pointer;
+  overflow: hidden
 }
 .product__image img {
-  max-height: 400px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 100%;
-  -o-object-fit: contain;
-  object-fit: contain
+  height: 100%;
+  -webkit-transform: translate(-50%,-50%);
+  transform: translate(-50%,-50%);
+  -o-object-fit: cover;
+  object-fit: cover;
+  transition: all .5s ease
 }
 .product__info {
   display: flex;
@@ -793,6 +824,36 @@ html {
 }
 .product__social svg {
   height: 24px
+}
+.swiper {
+  overflow: hidden
+}
+.swiper-initialized {
+  touch-action: pan-y
+}
+.swiper-wrapper {
+  width: 100%;
+  height: 100%;
+  box-sizing: content-box;
+  display: flex;
+  position: relative
+}
+.swiper-vertical .swiper-wrapper {
+  flex-direction: column
+}
+.swiper-autoheight .swiper-wrapper {
+  align-items: flex-start
+}
+.swiper-initialized .swiper-slide {
+  flex-shrink: 0
+}
+.swiper-android .swiper-slide,
+.swiper-android .swiper-wrapper {
+  -webkit-transform: translate3d(0,0,0);
+  transform: translate3d(0,0,0)
+}
+.swiper-button-lock {
+  display: none!important
 }
 @media (min-width:47.99875em) {
   .categories__body {
@@ -1011,10 +1072,15 @@ html {
     flex-direction: row;
     gap: 120px
   }
-  .product__image img {
-    max-height: none;
-    height: 450px;
-    width: auto
+  .product__gallery {
+    flex: 0 0 350px;
+    width: 350px;
+    max-width: none;
+    gap: 25px
+  }
+  .product__image:hover img {
+    -webkit-transform: translate(-50%,-50%) scale(1.1);
+    transform: translate(-50%,-50%) scale(1.1)
   }
   .product__info {
     align-items: flex-start
